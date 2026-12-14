@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "Pisagor Köprüsü: dokunmatik tahtalar için iki kişilik Pisagor yarışı"
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/ortancasamuray/pdo"
 
 [[bin]]
 name = "pdo"
