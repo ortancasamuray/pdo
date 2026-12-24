@@ -48,6 +48,7 @@ pub struct Buttons {
     pub length: Rect,
     pub mute: Rect,
     pub quit: Rect,
+    pub about: Rect,
     pub hint: Rect,
     pub menu: Rect,
     pub again: Rect,
@@ -58,9 +59,10 @@ impl Buttons {
     pub const fn get() -> Self {
         Self {
             modes: [Rect::new(180.0, 420.0, 480.0, 300.0), Rect::new(720.0, 420.0, 480.0, 300.0), Rect::new(1260.0, 420.0, 480.0, 300.0)],
-            length: Rect::new(W / 2.0 - 580.0, H - 112.0, 420.0, 84.0),
-            mute: Rect::new(W / 2.0 - 140.0, H - 112.0, 280.0, 84.0),
-            quit: Rect::new(W / 2.0 + 160.0, H - 112.0, 280.0, 84.0),
+            length: Rect::new(375.0, H - 112.0, 420.0, 84.0),
+            mute: Rect::new(815.0, H - 112.0, 260.0, 84.0),
+            about: Rect::new(1095.0, H - 112.0, 230.0, 84.0),
+            quit: Rect::new(1345.0, H - 112.0, 200.0, 84.0),
             // panelin ortasındaki şerit (iki oyuncunun kartları arasında)
             hint: Rect::new(878.0, 778.0, 164.0, 140.0),
             menu: Rect::new(878.0, 936.0, 164.0, 120.0),
@@ -572,12 +574,16 @@ fn draw_menu(c: &mut Canvas, g: &Game) {
     let rows = [
         (b.length, format!("PARKUR: {} UÇURUM", g.length), 0x334155),
         (b.mute, if g.sound_on { "SES: AÇIK".to_string() } else { "SES: KAPALI".to_string() }, if g.sound_on { 0x1C5A3E } else { 0x2A3140 }),
+        (b.about, "HAKKINDA".to_string(), 0x475569),
         (b.quit, "ÇIKIŞ".to_string(), 0xB91C1C),
     ];
     for (r, text, col) in rows {
         c.rrect(r.x, r.y, r.w, r.h, 20.0, hex(col));
         c.rrect_stroke(r.x, r.y, r.w, r.h, 20.0, 3.0, hexa(WHITE, 0.7));
         c.text(&text, r.cx(), r.cy(), 32.0, hex(WHITE), Align::Center);
+    }
+    if g.about {
+        crate::hakkinda::ciz(c, W, H, 1.0);
     }
 }
 
